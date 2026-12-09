@@ -233,10 +233,10 @@ def is_busted(trace_board: TTraceboard) -> bool:
 
     for y, row in enumerate(trace_board):
         for x, trace in enumerate(row):
-            for side, nbr in (("W", (x + 1, y)), ("S", (x, y + 1))):
-                if trace.connections[conn_map[side]]:
-                    a, b = find((x, y)), find(nbr)
-                    if a == b:  # loop is closed,
+            for edge, neighbor in (("W", (x + 1, y)), ("S", (x, y + 1))):
+                if trace.connections[conn_map[edge]]:
+                    a, b = find((x, y)), find(neighbor)
+                    if a == b:  # loop is closed
                         return size[a] < n_solvable
                     parent[a] = b
                     size[b] += size[a]
